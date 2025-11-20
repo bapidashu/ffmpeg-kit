@@ -12,7 +12,7 @@ libffmpegkit_la_SOURCES = \
     FFmpegSession.m \
     FFprobeKit.m \
     FFprobeSession.m \
-    Log.m \
+    FFmpegKitLog.m \
     MediaInformation.m \
     MediaInformationJsonParser.m \
     MediaInformationSession.m \
@@ -48,7 +48,7 @@ include_HEADERS = \
     FFprobeSession.h \
     FFprobeSessionCompleteCallback.h \
     Level.h \
-    Log.h \
+    FFmpegKitLog.h \
     LogCallback.h \
     LogRedirectionStrategy.h \
     MediaInformation.h \

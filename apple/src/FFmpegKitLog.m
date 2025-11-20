@@ -17,24 +17,35 @@
  *  along with FFmpegKit.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef FFMPEG_KIT_LOG_H
-#define FFMPEG_KIT_LOG_H
+#import "FFmpegKitLog.h"
 
-#import <Foundation/Foundation.h>
+@implementation FFmpegKitLog {
+    long _sessionId;
+    int _level;
+    NSString *_message;
+}
 
-/**
- * <p>Log entry for an <code>FFmpegKit</code> session.
- */
-@interface Log : NSObject
+- (instancetype)init:(long)sessionId :(int)level :(NSString*)message {
+    self = [super init];
+    if (self) {
+        _sessionId = sessionId;
+        _level = level;
+        _message = message;
+    }
 
-- (instancetype)init:(long)sessionId :(int)level :(NSString*)message;
+    return self;
+}
 
-- (long)getSessionId;
+- (long)getSessionId {
+    return _sessionId;
+}
 
-- (int)getLevel;
+- (int)getLevel {
+    return _level;
+}
 
-- (NSString*)getMessage;
+- (NSString*)getMessage {
+    return _message;
+}
 
 @end
-
-#endif // FFMPEG_KIT_LOG_H

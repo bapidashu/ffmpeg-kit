@@ -190,7 +190,7 @@ extern void addSessionToSessionHistory(id<Session> session);
     return ([FFmpegKitConfig messagesInTransmit:_sessionId] != 0);
 }
 
-- (void)addLog:(Log*)log {
+- (void)addLog:(FFmpegKitLog*)log {
     [_logsLock lock];
     [_logs addObject:log];
     [_logsLock unlock];

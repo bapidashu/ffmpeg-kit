@@ -21,7 +21,7 @@
 #define FFMPEG_KIT_SESSION_H
 
 #import <Foundation/Foundation.h>
-#import "Log.h"
+#import "FFmpegKitLog.h"
 #import "LogCallback.h"
 #import "LogRedirectionStrategy.h"
 #import "ReturnCode.h"
@@ -203,7 +203,7 @@
  *
  * @param log log entry
  */
-- (void)addLog:(Log*)log;
+- (void)addLog:(FFmpegKitLog*)log;
 
 /**
  * Starts running the session.

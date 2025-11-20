@@ -492,7 +492,7 @@ void process_log(long sessionId, int levelValue, AVBPrint* logMessage) {
         // WE DROP LOGS THAT WE CANNOT DISPLAY
         return;
     }
-    Log* log = [[Log alloc] init:sessionId:levelValue:message];
+    FFmpegKitLog* log = [[FFmpegKitLog alloc] init:sessionId:levelValue:message];
     BOOL globalCallbackDefined = false;
     BOOL sessionCallbackDefined = false;
     LogRedirectionStrategy activeLogRedirectionStrategy = globalLogRedirectionStrategy;
@@ -1006,7 +1006,7 @@ int executeFFprobe(long sessionId, NSArray* arguments) {
             NSArray* allLogs = [mediaInformationSession getAllLogsWithTimeout:waitTimeout];
             NSMutableString* ffprobeJsonOutput = [[NSMutableString alloc] init];
             for (int i=0; i < [allLogs count]; i++) {
-                Log* log = [allLogs objectAtIndex:i];
+                FFmpegKitLog* log = [allLogs objectAtIndex:i];
                 if ([log getLevel] == LevelAVLogStdErr) {
                     [ffprobeJsonOutput appendString:[log getMessage]];
                 }
